@@ -40,7 +40,7 @@ jobs:
         run: python scripts/build_site.py
 
       - name: Run statutory, financial & SEO verification suite
-        run: pytest -q
+        run: python -m pytest -q
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

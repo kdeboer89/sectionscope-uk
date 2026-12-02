@@ -4,13 +4,16 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from scripts.build_site import compile_site
 from src.calculator import SiteInputs, calculate_non_residential_sdlt_gbp, evaluate_site_liability
 from src.uk_regimes import resolve_statutory_regime
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_four_nation_and_inner_london_statutory_regimes():
