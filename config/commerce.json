@@ -1,0 +1,22 @@
+{
+  "brand_name": "SectionScope UK",
+  "domain": "sectionscope.co.uk",
+  "base_url": "https://kdeboer89.github.io/sectionscope-uk",
+  "currency": "GBP",
+  "b2b_only": true,
+  "allowed_billing_countries": ["GB"],
+  "vat_status_note": "Below UK £90,000 VAT registration threshold (VATA 1994); prices shown net in GBP with £0 VAT charged.",
+  "payment_mode": "preview_ready",
+  "stripe_single_pack_url": "",
+  "stripe_pro_monthly_url": "",
+  "pricing": {
+    "single_site_dossier_gbp": 39,
+    "practice_unlimited_monthly_gbp": 99
+  },
+  "trader_disclosure": {
+    "trading_name": "SectionScope UK Digital Intelligence",
+    "jurisdiction": "England and Wales",
+    "contact_email": "compliance@sectionscope.co.uk",
+    "data_licence": "Contains public sector information licensed under the Open Government Licence v3.0 (MHCLG Planning Data, ONS Geography, UK Legislation)."
+  }
+}

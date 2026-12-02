@@ -1,0 +1,62 @@
+name: Refresh GOV.UK OGL Data & Deploy GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    # Weekly autonomous refresh every Monday at 05:30 UTC (zero human intervention)
+    - cron: "30 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test runner
+        run: python -m pip install --upgrade pip -r requirements.txt
+
+      - name: Refresh live GOV.UK MHCLG OGL v3.0 snapshot (fallback to cached snapshot on upstream outage)
+        run: |
+          python -m src.harvest_ogl || echo "Using committed data/ogl_snapshot.json fallback"
+
+      - name: Compile 399-page static web app & programmatic SEO directory
+        run: python scripts/build_site.py
+
+      - name: Run statutory, financial & SEO verification suite
+        run: pytest -q
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build-and-test
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
